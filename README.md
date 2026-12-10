@@ -72,7 +72,7 @@ If `RESEND_API_KEY` or `CONTACT_TO` is missing, the form shows its "could not se
 
 ## Connect rexedge.ng
 
-1. In the Vercel project, open **Settings › Domains** and add `rexedge.ng` and `www.rexedge.ng`. Set one to redirect to the other. The site's canonical URLs use `https://rexedge.ng`, so redirect `www` to the bare domain.
+1. In the Vercel project, open **Settings › Domains** and add `rexedge.ng` and `www.rexedge.ng`. Set one to redirect to the other. The site's canonical URLs use `https://www.rexedge.ng`, so redirect the bare domain to `www`.
 2. Vercel shows the DNS records to create. At your .ng domain registrar, add them as shown: usually an **A** record for `rexedge.ng` and a **CNAME** record for `www`.
 3. Wait for DNS to update. Vercel issues the HTTPS certificate on its own once the records are found.
 
@@ -86,7 +86,7 @@ Until the domain is verified, Resend's test sender only delivers to the email ad
 
 ## After launch
 
-- Add the site to [Google Search Console](https://search.google.com/search-console) and submit `https://rexedge.ng/sitemap.xml`.
+- Add the site to [Google Search Console](https://search.google.com/search-console) and submit `https://www.rexedge.ng/sitemap.xml`.
 - Check the structured data with the [Rich Results Test](https://search.google.com/test/rich-results).
 - Run Lighthouse on the home page and a case study. The target is 95+ for Performance, Accessibility, Best Practices and SEO.
 

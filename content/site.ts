@@ -5,7 +5,7 @@ import type { Link, PageMeta } from "./types";
 
 export const site = {
   domain: "rexedge.ng",
-  url: "https://rexedge.ng",
+  url: "https://www.rexedge.ng",
 
   name: "Rexedge",
   legalName: "Rexedge Christus Technologies",
