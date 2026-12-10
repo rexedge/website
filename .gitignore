@@ -39,3 +39,23 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# The template of environment variables is safe to commit
+!.env.example
+
+# project notes (brief, TODO) stay local
+/docs/
+
+# editors and OS files
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+
+# logs
+*.log
+
+# local tool settings
+.claude/
+CLAUDE.local.md

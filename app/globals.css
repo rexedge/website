@@ -1,26 +1,154 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Design tokens from the Stage 1 style sheet.
+ * Tailwind's default colour palette is switched off so only brand colours can be used.
+ */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #0f1530;
+  --color-paper: #ffffff;
+  --color-mist: #f3f4fa;
+  --color-indigo: #1e2a78;
+  --color-indigo-hover: #172164;
+  --color-indigo-pressed: #111a4d;
+  --color-royal: #2456a6;
+  --color-violet: #6a4c9c;
+  --color-coral: #e86a7a;
+  --color-gold: #f6c26b;
+  --color-gold-hover: #f3b54c;
+  --color-gold-pressed: #e9a633;
+  --color-body: #3d4466;
+  --color-muted: #4a5070;
+  --color-line: #e1e3ef;
+  --color-line-strong: #cdd1e4;
+  --color-disabled: #6b7090;
+  --color-on-dark: #dde1f5;
+  --color-error: #b42318;
+  --color-error-tint: #fef3f2;
+  --color-success: #067647;
+  --color-success-tint: #ecfdf3;
+  --color-soon: #7a4b00;
+  --color-soon-tint: #fdf1dc;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale: desktop, then the mobile (-sm) steps. */
+  --text-display: 3.5rem;
+  --text-display--line-height: 4rem;
+  --text-display--letter-spacing: -0.025em;
+  --text-display-sm: 2.25rem;
+  --text-display-sm--line-height: 2.75rem;
+  --text-display-sm--letter-spacing: -0.025em;
+  --text-h1: 3rem;
+  --text-h1--line-height: 3.5rem;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1-sm: 2rem;
+  --text-h1-sm--line-height: 2.5rem;
+  --text-h1-sm--letter-spacing: -0.02em;
+  --text-h2: 2.5rem;
+  --text-h2--line-height: 3rem;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h2-sm: 1.75rem;
+  --text-h2-sm--line-height: 2.25rem;
+  --text-h2-sm--letter-spacing: -0.02em;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 2rem;
+  --text-card: 1.375rem;
+  --text-card--line-height: 1.875rem;
+  --text-h4: 1.25rem;
+  --text-h4--line-height: 1.75rem;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.875rem;
+  --text-lead-sm: 1.125rem;
+  --text-lead-sm--line-height: 1.75rem;
+  --text-copy: 1rem;
+  --text-copy--line-height: 1.625rem;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+
+  --radius-tag: 8px;
+  --radius-icon: 10px;
+  --radius-control: 12px;
+  --radius-card: 16px;
+  --radius-panel: 24px;
+
+  --shadow-card: 0 1px 2px rgb(15 21 48 / 0.06), 0 8px 24px rgb(15 21 48 / 0.06);
+  --shadow-raised: 0 2px 4px rgb(15 21 48 / 0.06), 0 16px 40px rgb(15 21 48 / 0.14);
+
+  --container-site: 84rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-copy);
+    line-height: var(--text-copy--line-height);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-royal);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-white);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Systems map: a slow pulse along the links. Off when the visitor prefers reduced motion. */
+@keyframes rx-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes rx-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rx-flow {
+    animation: rx-flow 2.4s linear infinite;
+  }
+
+  .rx-pulse {
+    animation: rx-pulse 3.2s ease-in-out infinite;
+  }
 }

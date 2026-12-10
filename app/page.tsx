@@ -1,69 +1,187 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { BirdShape } from "@/components/bird-shape";
+import { CaseCard } from "@/components/case-card";
+import { ArrowRight } from "@/components/icons";
+import { JsonLd } from "@/components/json-ld";
+import { CtaBand, SectionHeading } from "@/components/sections";
+import { SystemsMap } from "@/components/systems-map";
+import { SectorIcon, ServiceIcon } from "@/components/topic-icons";
+import { featuredCaseStudies } from "@/content/case-studies";
+import { services } from "@/content/services";
+import { home, seo, site } from "@/content/site";
+import { breadcrumbJsonLd, organizationJsonLd } from "@/lib/jsonld";
+import { buttonClass, container } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 
-export default function Home() {
+const { title, description } = seo.pages.home;
+
+export const metadata: Metadata = {
+  title: { absolute: `${site.legalName}: ${title}` },
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { title: `${site.legalName}: ${title}`, description, url: "/" },
+};
+
+export default function HomePage() {
+  const { hero, sections } = home;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <JsonLd data={organizationJsonLd()} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }])} />
+
+      {/* Hero, direction B */}
+      <section aria-labelledby="hero-title" className="relative overflow-hidden bg-white">
+        <BirdShape id="hero-shape" className="-top-5 -right-[120px] hidden size-[760px] xl:block" />
+        <div className={cn(container, "relative pt-10 md:pt-20 xl:pb-24")}>
+          <div className="max-w-[700px]">
+            <p className="mb-4 flex items-center gap-2.5 text-[13px] leading-5 font-semibold tracking-[0.08em] text-royal uppercase md:mb-5 md:text-small">
+              <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full bg-gold" />
+              Software engineering · {site.location.city}, {site.location.country}
+            </p>
+            <h1 id="hero-title" className="text-display-sm font-extrabold md:text-display">
+              {hero.headline}
+            </h1>
+            <p className="mt-5 max-w-[560px] text-lead-sm text-body md:mt-7 md:text-lead">{hero.supporting}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4 md:mt-10">
+              <Link href={hero.primaryCta.href} className={buttonClass("primary")}>
+                {hero.primaryCta.label}
+              </Link>
+              <Link href={hero.secondaryCta.href} className={buttonClass("secondary")}>
+                {hero.secondaryCta.label}
+                <ArrowRight size={18} />
+              </Link>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div aria-hidden="true" className="relative mt-8 h-[180px] overflow-hidden md:h-[240px] xl:hidden">
+          <BirdShape id="hero-shape-small" className="-top-2.5 -right-[70px] size-[400px] md:size-[520px]" />
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Credibility strip */}
+      <section aria-label="At a glance" className="border-y border-line bg-mist">
+        <ul className={cn(container, "grid grid-cols-2 gap-x-5 gap-y-4 py-6 lg:flex lg:gap-0 lg:py-7")}>
+          {home.credibility.map((item, index) => (
+            <li
+              key={item}
+              className={cn(
+                "font-display text-lg leading-[26px] font-bold text-indigo lg:flex-1 lg:px-6 lg:py-1 lg:text-h4",
+                index === 0 ? "lg:pl-0" : "lg:border-l lg:border-line-strong",
+              )}
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Services */}
+      <section aria-labelledby="home-services" className="bg-white">
+        <div className={cn(container, "py-14 md:py-24")}>
+          <SectionHeading id="home-services" {...sections.services} />
+          <ul className="mt-6 grid gap-3 md:mt-12 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+            {services.map((service) => (
+              <li key={service.slug}>
+                <Link
+                  href={`/services#${service.slug}`}
+                  className="group flex h-full gap-4 rounded-card border border-line bg-white p-5 shadow-card transition-[border-color,box-shadow] hover:border-line-strong hover:shadow-raised md:flex-col md:gap-3 md:p-8"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="flex size-10 shrink-0 items-center justify-center rounded-icon bg-mist text-royal md:size-12 md:rounded-control"
+                  >
+                    <ServiceIcon slug={service.slug} />
+                  </span>
+                  <div className="flex min-w-0 grow flex-col gap-1 md:gap-3">
+                    <h3 className="text-lg leading-[26px] font-bold md:mt-2 md:text-card">{service.title}</h3>
+                    <span className="grow text-[15px] leading-[22px] text-body md:text-copy md:leading-6">
+                      {service.summary}
+                    </span>
+                    <span className="hidden min-h-11 items-center gap-2 text-[15px] font-semibold text-indigo md:inline-flex">
+                      Learn more
+                      <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Featured work */}
+      <section aria-labelledby="home-work" className="bg-mist">
+        <div className={cn(container, "py-14 md:py-24")}>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading id="home-work" {...sections.work} />
+            <Link href="/work" className={buttonClass("secondary", "hidden md:inline-flex")}>
+              See all work
+              <ArrowRight size={18} />
+            </Link>
+          </div>
+          <ul className="mt-6 grid gap-4 md:mt-12 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+            {featuredCaseStudies.map((study) => (
+              <li key={study.slug}>
+                <CaseCard study={study} />
+              </li>
+            ))}
+          </ul>
+          <Link href="/work" className={buttonClass("secondary", "mt-6 w-full md:hidden")}>
+            See all work
+            <ArrowRight size={18} />
+          </Link>
+        </div>
+      </section>
+
+      {/* How we work */}
+      <section aria-labelledby="home-process" className="bg-white">
+        <div className={cn(container, "py-14 md:py-24")}>
+          <SectionHeading id="home-process" {...sections.process} />
+          <ol className="mt-6 grid gap-5 md:mt-12 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+            {home.process.map((step, index) => (
+              <li
+                key={step.title}
+                className="flex gap-4 md:flex-col md:gap-2 md:rounded-card md:border md:border-line md:p-7"
+              >
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-indigo font-display text-small font-bold text-white md:mb-2 md:size-12 md:text-copy">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="flex flex-col gap-1 md:gap-2">
+                  <h3 className="text-lg leading-[26px] font-bold md:text-h4">{step.title}</h3>
+                  <span className="text-[15px] leading-[22px] text-body md:text-copy">{step.description}</span>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Sectors */}
+      <section aria-labelledby="home-sectors" className="bg-mist">
+        <div className={cn(container, "flex flex-wrap items-center gap-16 py-14 md:py-24")}>
+          <div className="min-w-0 flex-[1_1_560px]">
+            <SectionHeading id="home-sectors" {...sections.sectors} />
+            <ul className="mt-6 grid gap-2 sm:grid-cols-2 sm:gap-4 md:mt-10">
+              {home.sectors.map((sector, index) => (
+                <li
+                  key={sector}
+                  className="flex min-h-14 items-center gap-3.5 rounded-control border border-line bg-white px-4 py-3 text-copy leading-6 font-semibold md:min-h-[72px] md:px-5"
+                >
+                  <SectorIcon index={index} className="shrink-0 text-royal" />
+                  {sector}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="hidden flex-[0_1_560px] justify-center md:flex">
+            <SystemsMap />
+          </div>
+        </div>
+      </section>
+
+      <CtaBand />
+    </>
   );
 }
