@@ -32,7 +32,7 @@ export const site = {
   },
 
   contact: {
-    email: "ap.oyeniran@gmail.com",
+    email: "ayobami@rexedge.ng",
     phone: "+234 704 687 0933",
     phoneHref: "tel:+2347046870933",
     whatsapp: "https://wa.me/2347046870933",
