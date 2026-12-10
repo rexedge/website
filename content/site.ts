@@ -72,7 +72,7 @@ export const home = {
     process: {
       eyebrow: "How we work",
       title: "From discovery to support",
-      lead: "Two-week sprints, with a working demo at the end of each one.",
+      lead: "Every project follows the same stages, from the first conversation to support after launch.",
     },
     sectors: {
       eyebrow: "Sectors",
@@ -82,7 +82,7 @@ export const home = {
   },
 
   credibility: [
-    "8 years",
+    "8 years of engineering experience",
     "Clients across Nigeria",
     "Payments, revenue and field systems",
     "CAC registered since 2021",
@@ -181,7 +181,6 @@ export const teamPage = {
   title: "The people behind the work",
   lead: "Eight engineers, designers and specialists, and four QA contractors: backend, frontend, mobile, data, security and testing.",
   gridTitle: "The team",
-  gridLead: "Initials stand in until team photos are added.",
 };
 
 export const contactPage = {

@@ -27,7 +27,11 @@ export function Logo({
   );
 
   return (
-    <Link href="/" className={cn("inline-flex items-center gap-3 rounded-tag", className)}>
+    <Link
+      href="/"
+      aria-label="Rexedge Christus Technologies, home"
+      className={cn("inline-flex items-center gap-3 rounded-tag", className)}
+    >
       {tile ? (
         <span
           className="flex items-center justify-center rounded-control bg-white"

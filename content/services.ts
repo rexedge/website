@@ -46,7 +46,7 @@ export const services: Service[] = [
       "Online stores and checkout",
     ],
     stack: ["Next.js", "React Native", "Flutter", "NestJS", "PostgreSQL", "Prisma", "Tailwind CSS"],
-    relatedWork: ["isce-ecosystem", "deskfind", "yif", "fiscus"],
+    relatedWork: ["isce-ecosystem", "deskfind", "yif", "rs-helping-hands", "fiscus"],
   },
   {
     slug: "iot-and-field-operations",

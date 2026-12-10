@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { GitHub } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
+import { RolePattern } from "@/components/role-pattern";
 import { CtaBand, PageIntro } from "@/components/sections";
 import { seo, site, teamPage } from "@/content/site";
 import { founder, qaTeam, team } from "@/content/team";
@@ -18,11 +19,11 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: "/team" },
 };
 
-const avatarFills = [
-  "linear-gradient(135deg, #1E2A78 0%, #2456A6 100%)",
-  "linear-gradient(135deg, #6A4C9C 0%, #2456A6 100%)",
-  "linear-gradient(135deg, #2456A6 0%, #6A4C9C 100%)",
-];
+// Phones: a compact row with a small emblem. From sm up: a card with the emblem on top.
+const teamCard =
+  "group flex items-center gap-4 rounded-card p-3 transition-[translate] duration-300 motion-safe:hover:-translate-y-1 sm:flex-col sm:items-stretch sm:gap-0 sm:pb-6";
+const teamEmblem =
+  "relative aspect-[4/3] w-[112px] shrink-0 overflow-hidden rounded-icon sm:w-full sm:rounded-control";
 
 export default function TeamPage() {
   // "CEO and founder · Architect and DevOps" becomes an eyebrow and a role line.
@@ -42,10 +43,7 @@ export default function TeamPage() {
       <section aria-labelledby="team-founder" className="bg-white">
         <div className={cn(container, "pt-14 pb-6 md:pt-24 md:pb-12")}>
           <div className="flex flex-wrap items-center gap-x-14 gap-y-8 rounded-panel bg-mist p-5 md:p-8">
-            <div
-              className="relative flex aspect-[9/11] w-full max-w-[360px] flex-col items-center justify-center gap-2 overflow-hidden rounded-card text-white md:flex-[0_0_360px]"
-              style={{ background: "linear-gradient(135deg, #1E2A78 0%, #6A4C9C 100%)" }}
-            >
+            <div className="relative aspect-[9/11] w-full max-w-[360px] overflow-hidden rounded-card md:flex-[0_0_360px]">
               {founder.photo ? (
                 <Image
                   src={founder.photo}
@@ -55,9 +53,7 @@ export default function TeamPage() {
                   className="object-cover"
                 />
               ) : (
-                <span aria-hidden="true" className="font-display text-7xl font-extrabold">
-                  {founder.initials}
-                </span>
+                <RolePattern kind={founder.pattern} className="absolute inset-0 size-full" />
               )}
             </div>
             <div className="min-w-0 flex-[1_1_420px]">
@@ -83,46 +79,38 @@ export default function TeamPage() {
           <h2 id="team-grid" className="text-h2-sm font-extrabold md:text-h2">
             {teamPage.gridTitle}
           </h2>
-          {team.some((member) => !member.photo) && (
-            <p className="mt-3 text-copy text-body md:text-lead">{teamPage.gridLead}</p>
-          )}
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 md:mt-10 md:gap-6 lg:grid-cols-4">
-            {team.map((member, index) => (
-              <li key={member.name} className="flex flex-col rounded-card border border-line bg-white p-7 shadow-card">
-                {member.photo ? (
-                  <Image
-                    src={member.photo}
-                    alt={`Portrait of ${member.name}`}
-                    width={72}
-                    height={72}
-                    className="size-[72px] rounded-full object-cover"
-                  />
-                ) : (
-                  <span
-                    aria-hidden="true"
-                    className="flex size-[72px] items-center justify-center rounded-full font-display text-2xl font-extrabold text-white"
-                    style={{ background: avatarFills[index % avatarFills.length] }}
-                  >
-                    {member.initials}
-                  </span>
-                )}
-                <h3 className="mt-5 text-h4 font-bold">{member.name}</h3>
-                <p className="mt-1 text-[15px] leading-[22px] text-body">{member.role}</p>
+            {team.map((member) => (
+              <li key={member.name} className={cn(teamCard, "border border-line bg-white shadow-card")}>
+                <div className={teamEmblem}>
+                  {member.photo ? (
+                    <Image
+                      src={member.photo}
+                      alt={`Portrait of ${member.name}`}
+                      fill
+                      sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 112px"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <RolePattern kind={member.pattern} className="size-full" />
+                  )}
+                </div>
+                <div className="min-w-0 sm:px-4 sm:pt-5">
+                  <h3 className="text-h4 font-bold">{member.name}</h3>
+                  <p className="mt-1 text-[15px] leading-[22px] text-body">{member.role}</p>
+                </div>
               </li>
             ))}
-            <li className="flex flex-col rounded-card bg-indigo p-7 text-white">
-              <span aria-hidden="true" className="flex h-[72px] items-center">
-                {["bg-royal", "bg-violet", "bg-coral", "bg-gold"].map((fill, index) => (
-                  <span
-                    key={fill}
-                    className={cn("size-12 rounded-full border-[3px] border-indigo", fill, index > 0 && "-ml-3.5")}
-                  />
-                ))}
-              </span>
-              <h3 className="mt-5 text-h4 font-bold">
-                {qaTeam.name} ({qaTeam.count})
-              </h3>
-              <p className="mt-1 text-[15px] leading-[22px] text-on-dark">{qaTeam.description}</p>
+            <li className={cn(teamCard, "bg-indigo text-white")}>
+              <div className={teamEmblem}>
+                <RolePattern kind="qa" className="size-full" />
+              </div>
+              <div className="min-w-0 sm:px-4 sm:pt-5">
+                <h3 className="text-h4 font-bold">
+                  {qaTeam.name} ({qaTeam.count})
+                </h3>
+                <p className="mt-1 text-[15px] leading-[22px] text-on-dark">{qaTeam.description}</p>
+              </div>
             </li>
           </ul>
         </div>

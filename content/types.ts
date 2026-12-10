@@ -81,11 +81,14 @@ export interface Service {
   relatedWork: string[];
 }
 
+/** Emblems for the Team page, one per kind of role (drawn in components/role-pattern.tsx). */
+export type RolePattern = "architect" | "pm" | "backend" | "frontend" | "mobile" | "design" | "data" | "security" | "qa";
+
 export interface TeamMember {
   name: string;
   role: string;
-  /** Two letters for the placeholder avatar until a photo is added. */
-  initials: string;
+  /** The geometric emblem shown for the role until a photo is added. */
+  pattern: RolePattern;
   /** File in /public/team, for example "/team/emeka-ignatius.jpg". */
   photo?: string;
   bio?: string;

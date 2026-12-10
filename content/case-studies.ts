@@ -146,6 +146,7 @@ export const caseStudies: CaseStudy[] = [
       "Enforcement dispatch",
     ],
     stack: ["NestJS", "Next.js", "PostgreSQL", "Prisma", "Redis", "Socket.IO", "USSD"],
+    outcome: "Delivered to the signage authority.",
     nda: true,
     collaboration: ISCE,
   },
@@ -160,12 +161,13 @@ export const caseStudies: CaseStudy[] = [
     year: "2026",
     role: "Lead engineering",
     challenge:
-      "Both ministries needed to move registrations, licences, inspections and fee collection online.",
+      "Both ministries needed to move registrations, licences, inspections and fee collection online. The ministry of transport had to manage motor parks, mass transit and fleet operators and accident inspections in one place, and the ministry of water resources needed certificates, licences and permits that anyone can verify.",
     built: [
       "Ministry of transport: motor parks, mass transit and fleet operators, accident vehicle inspection reports, and revenue collection through Paystack",
       "Ministry of water resources: a licensing portal that onboards individuals and companies, assigns the certificates, licences and permits each one needs, collects payment and issues verifiable digital certificates",
     ],
     stack: ["Next.js", "NestJS", "PostgreSQL", "Prisma", "Better Auth", "Paystack"],
+    outcome: "Delivered to both ministries.",
     nda: true,
     collaboration: ISCE,
   },
@@ -426,6 +428,35 @@ export const caseStudies: CaseStudy[] = [
     screenshots: {
       desktop: "/work/megatec/desktop.webp",
       mobile: "/work/megatec/mobile.webp",
+    },
+  },
+  {
+    slug: "rs-helping-hands",
+    title: "R&S Helping Hands: website and visit booking",
+    summary: "A website with online visit booking for a companionship service for older adults in Liverpool.",
+    client: "R&S Helping Hands",
+    sector: "Care · Companionship",
+    categories: ["SEO & Web"],
+    year: "2026",
+    role: "Design and build",
+    challenge:
+      "Families looking for companionship for an older relative need to trust the people before they get in touch. The service needed a site that explains who they are and what they offer, and makes booking the free first visit simple.",
+    built: [
+      "Pages for the service, its founders and each kind of support",
+      "Online booking for the free first visit: who it is for, the service, a preferred date and time, and notes",
+      "Call and WhatsApp buttons on every page",
+      "Trust signals up front: DBS checks, experience and the free first visit",
+      "Light and dark themes",
+    ],
+    stack: ["Next.js", "Tailwind CSS"],
+    outcome:
+      "Live at randshelpinghands.co.uk. Families can book the free first visit online, or call or message on WhatsApp from any page.",
+    nda: false,
+    url: "https://www.randshelpinghands.co.uk",
+    logo: { src: "/work/rs-helping-hands/logo.webp", width: 240, height: 240 },
+    screenshots: {
+      desktop: "/work/rs-helping-hands/desktop.webp",
+      mobile: "/work/rs-helping-hands/mobile.webp",
     },
   },
 ];
