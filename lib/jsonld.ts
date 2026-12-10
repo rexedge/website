@@ -62,6 +62,8 @@ export function caseStudyJsonLd(study: CaseStudy): JsonLdObject {
     keywords: study.stack.join(", "),
     temporalCoverage: study.year.replace("–", "/"),
     creator: { "@id": organizationId },
+    ...(!study.nda && study.screenshots ? { image: absoluteUrl(study.screenshots.desktop) } : {}),
+    ...(!study.nda && study.url ? { sameAs: study.url } : {}),
   };
 }
 

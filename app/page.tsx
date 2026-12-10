@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BirdShape } from "@/components/bird-shape";
 import { CaseCard } from "@/components/case-card";
 import { ArrowRight } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { CtaBand, SectionHeading } from "@/components/sections";
 import { SystemsMap } from "@/components/systems-map";
 import { SectorIcon, ServiceIcon } from "@/components/topic-icons";
+import { Wing } from "@/components/wing";
 import { featuredCaseStudies } from "@/content/case-studies";
 import { services } from "@/content/services";
 import { home, seo, site } from "@/content/site";
@@ -15,6 +15,21 @@ import { buttonClass, container } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
 const { title, description } = seo.pages.home;
+
+/** The words in the hero headline that get the coral-to-gold line. */
+const MARKED = "collect, pay and enforce";
+
+function Headline({ text }: { text: string }) {
+  const start = text.indexOf(MARKED);
+  if (start === -1) return text;
+  return (
+    <>
+      {text.slice(0, start)}
+      <span className="rx-mark">{MARKED}</span>
+      {text.slice(start + MARKED.length)}
+    </>
+  );
+}
 
 export const metadata: Metadata = {
   title: { absolute: `${site.legalName}: ${title}` },
@@ -33,15 +48,17 @@ export default function HomePage() {
 
       {/* Hero, direction B */}
       <section aria-labelledby="hero-title" className="relative overflow-hidden bg-white">
-        <BirdShape id="hero-shape" className="-top-5 -right-[120px] hidden size-[760px] xl:block" />
         <div className={cn(container, "relative pt-10 md:pt-20 xl:pb-24")}>
-          <div className="max-w-[700px]">
+          <div aria-hidden="true" className="absolute top-1/2 right-5 hidden w-[min(42vw,600px)] -translate-y-1/2 md:right-12 xl:block">
+            <Wing orbit className="rx-lift block h-auto w-full" />
+          </div>
+          <div className="relative max-w-[700px]">
             <p className="mb-4 flex items-center gap-2.5 text-[13px] leading-5 font-semibold tracking-[0.08em] text-royal uppercase md:mb-5 md:text-small">
               <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full bg-gold" />
               Software engineering · {site.location.city}, {site.location.country}
             </p>
             <h1 id="hero-title" className="text-display-sm font-extrabold md:text-display">
-              {hero.headline}
+              <Headline text={hero.headline} />
             </h1>
             <p className="mt-5 max-w-[560px] text-lead-sm text-body md:mt-7 md:text-lead">{hero.supporting}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4 md:mt-10">
@@ -54,9 +71,9 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-        </div>
-        <div aria-hidden="true" className="relative mt-8 h-[180px] overflow-hidden md:h-[240px] xl:hidden">
-          <BirdShape id="hero-shape-small" className="-top-2.5 -right-[70px] size-[400px] md:size-[520px]" />
+          <div aria-hidden="true" className="-mt-2 flex justify-end md:-mt-24 xl:hidden">
+            <Wing className="h-auto w-[220px] md:w-[340px]" />
+          </div>
         </div>
       </section>
 
@@ -86,11 +103,11 @@ export default function HomePage() {
               <li key={service.slug}>
                 <Link
                   href={`/services#${service.slug}`}
-                  className="group flex h-full gap-4 rounded-card border border-line bg-white p-5 shadow-card transition-[border-color,box-shadow] hover:border-line-strong hover:shadow-raised md:flex-col md:gap-3 md:p-8"
+                  className="group flex h-full gap-4 rounded-card border border-line bg-white p-5 shadow-card transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-raised md:flex-col md:gap-3 md:p-8"
                 >
                   <span
                     aria-hidden="true"
-                    className="flex size-10 shrink-0 items-center justify-center rounded-icon bg-mist text-royal md:size-12 md:rounded-control"
+                    className="relative isolate flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-icon bg-mist text-royal transition-colors duration-300 group-hover:text-white before:absolute before:inset-0 before:-z-10 before:scale-0 before:rounded-full before:bg-indigo before:transition-transform before:duration-500 before:ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:before:scale-150 md:size-12 md:rounded-control"
                   >
                     <ServiceIcon slug={service.slug} />
                   </span>
@@ -101,7 +118,7 @@ export default function HomePage() {
                     </span>
                     <span className="hidden min-h-11 items-center gap-2 text-[15px] font-semibold text-indigo md:inline-flex">
                       Learn more
-                      <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+                      <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                     </span>
                   </div>
                 </Link>
@@ -143,9 +160,13 @@ export default function HomePage() {
             {home.process.map((step, index) => (
               <li
                 key={step.title}
-                className="flex gap-4 md:flex-col md:gap-2 md:rounded-card md:border md:border-line md:p-7"
+                className="rx-step relative flex gap-4 overflow-hidden md:flex-col md:gap-2 md:rounded-card md:border md:border-line md:p-7"
               >
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-indigo font-display text-small font-bold text-white md:mb-2 md:size-12 md:text-copy">
+                <span
+                  aria-hidden="true"
+                  className="rx-step-bar absolute inset-x-0 top-0 hidden h-1 origin-left bg-linear-to-r from-coral to-gold md:block"
+                />
+                <span className="rx-step-badge flex size-9 shrink-0 items-center justify-center rounded-full bg-indigo font-display text-small font-bold text-white md:mb-2 md:size-12 md:text-copy">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <div className="flex flex-col gap-1 md:gap-2">

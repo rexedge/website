@@ -2,7 +2,9 @@
 // Every statement here comes from the project's own records. Never add metrics, testimonials,
 // awards or client logos that have not been confirmed.
 // Text in [square brackets] is a placeholder: replace it before launch (see docs/TODO.md).
-// Government projects are described by what they do: never add a project name or the name of a state.
+// Government projects and the transport union project are described by what they do: never add a project
+// name, the union's name or the name of a state.
+// Screenshots and logos live in /public/work/<slug>/ and are only used for case studies without an NDA.
 
 import type { CaseStudy } from "./types";
 
@@ -93,6 +95,11 @@ export const caseStudies: CaseStudy[] = [
     nda: false,
     collaboration: ISCE,
     url: "https://fiscus.isce.app",
+    logo: { src: "/work/fiscus/logo.webp", width: 240, height: 240 },
+    screenshots: {
+      desktop: "/work/fiscus/desktop.webp",
+      mobile: "/work/fiscus/mobile.webp",
+    },
     featured: true,
   },
   {
@@ -235,6 +242,13 @@ export const caseStudies: CaseStudy[] = [
     outcome: RESULT,
     nda: false,
     collaboration: ISCE,
+    url: "https://gada.isce.app",
+    urlLabel: "Visit GADA",
+    screenshots: {
+      desktop: "/work/isce-ecosystem/desktop.webp",
+      mobile: "/work/isce-ecosystem/mobile.webp",
+      caption: "GADA, the events and ticketing product in the ecosystem.",
+    },
   },
   {
     slug: "yif",
@@ -258,8 +272,13 @@ export const caseStudies: CaseStudy[] = [
     ],
     stack: ["Next.js", "Better Auth", "PostgreSQL", "Prisma", "Resend", "Flutter"],
     outcome: RESULT,
-    nda: true,
+    nda: false,
     url: "https://www.yifww.org",
+    logo: { src: "/work/yif/logo.webp", width: 180, height: 180 },
+    screenshots: {
+      desktop: "/work/yif/desktop.webp",
+      mobile: "/work/yif/mobile.webp",
+    },
   },
   {
     slug: "eze-done-aluminium",
@@ -287,6 +306,11 @@ export const caseStudies: CaseStudy[] = [
     outcome: RESULT,
     nda: false,
     url: "https://www.ezedonealuminium.com",
+    logo: { src: "/work/eze-done-aluminium/logo.webp", width: 180, height: 180 },
+    screenshots: {
+      desktop: "/work/eze-done-aluminium/desktop.webp",
+      mobile: "/work/eze-done-aluminium/mobile.webp",
+    },
   },
   {
     slug: "deskfind",
@@ -309,6 +333,11 @@ export const caseStudies: CaseStudy[] = [
     outcome: RESULT,
     nda: false,
     url: "https://www.deskfind.ng",
+    logo: { src: "/work/deskfind/logo.webp", width: 480, height: 148 },
+    screenshots: {
+      desktop: "/work/deskfind/desktop.webp",
+      mobile: "/work/deskfind/mobile.webp",
+    },
   },
   {
     slug: "godspromise-aluminium",
@@ -332,6 +361,11 @@ export const caseStudies: CaseStudy[] = [
     outcome: RESULT,
     nda: false,
     url: "https://www.godspromisealuminiumroofing.com",
+    logo: { src: "/work/godspromise-aluminium/logo.webp", width: 240, height: 240 },
+    screenshots: {
+      desktop: "/work/godspromise-aluminium/desktop.webp",
+      mobile: "/work/godspromise-aluminium/mobile.webp",
+    },
   },
   {
     slug: "jsolarworld",
@@ -354,6 +388,11 @@ export const caseStudies: CaseStudy[] = [
     outcome: RESULT,
     nda: false,
     url: "https://www.jsolarworld.com",
+    logo: { src: "/work/jsolarworld/logo.webp", width: 480, height: 232 },
+    screenshots: {
+      desktop: "/work/jsolarworld/desktop.webp",
+      mobile: "/work/jsolarworld/mobile.webp",
+    },
   },
   {
     slug: "megatec",
@@ -377,6 +416,11 @@ export const caseStudies: CaseStudy[] = [
     outcome: RESULT,
     nda: false,
     url: "https://www.megatecpumps.com",
+    logo: { src: "/work/megatec/logo.webp", width: 240, height: 240 },
+    screenshots: {
+      desktop: "/work/megatec/desktop.webp",
+      mobile: "/work/megatec/mobile.webp",
+    },
   },
 ];
 

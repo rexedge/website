@@ -39,7 +39,12 @@ export const ChevronRight = (p: IconProps) => (
 );
 export const Check = (p: IconProps) => (
   <Icon strokeWidth={2.5} {...p}>
-    <path d="M5 12.5l4.5 4.5L19 7.5" />
+    <path d="M5 12.5l4.5 4.5L19 7.5" pathLength={1} />
+  </Icon>
+);
+export const ExternalLink = (p: IconProps) => (
+  <Icon strokeWidth={2.5} {...p}>
+    <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
   </Icon>
 );
 export const Lock = (p: IconProps) => (

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { CollaborationBadge, NdaBadge, Placeholder, SoonBadge, isPlaceholder } from "@/components/badges";
-import { CaseCard, caseThemes } from "@/components/case-card";
-import { ArrowLeft, ArrowRight, Check, Lock } from "@/components/icons";
+import { CaseCard, caseMediaName, caseThemes } from "@/components/case-card";
+import { ArrowLeft, ArrowRight, Check, ExternalLink, Lock } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { CtaBand } from "@/components/sections";
 import { caseStudies, getCaseStudy } from "@/content/case-studies";
@@ -86,6 +88,57 @@ function Illustration({ study }: { study: CaseStudy }) {
   );
 }
 
+/** "yifww.org" from "https://www.yifww.org". */
+function hostOf(url: string) {
+  return new URL(url).host.replace(/^www\./, "");
+}
+
+/** The live site in a browser frame, with the phone view in front. Only for projects without an NDA. */
+function Showcase({ study, shots }: { study: CaseStudy; shots: NonNullable<CaseStudy["screenshots"]> }) {
+  const [background] = caseThemes[study.categories[0]];
+  const host = study.url ? hostOf(study.url) : null;
+  const subject = shots.caption ? shots.caption.replace(/[,.].*$/, "") : `The ${study.client} website`;
+
+  return (
+    <div
+      className="relative h-[250px] overflow-hidden rounded-card px-5 pt-6 sm:h-[360px] md:h-[520px] md:rounded-panel md:px-14 md:pt-14"
+      style={{ background }}
+    >
+      <div className="overflow-hidden rounded-t-xl bg-white shadow-[0_24px_64px_rgb(15_21_48/0.35)] sm:mr-[14%] lg:mr-[18%]">
+        <div className="flex h-7 items-center gap-1.5 border-b border-line bg-mist px-3 md:h-9 md:gap-2 md:px-4">
+          <span className="size-2 rounded-full bg-coral md:size-2.5" />
+          <span className="size-2 rounded-full bg-gold md:size-2.5" />
+          <span className="size-2 rounded-full bg-line-strong md:size-2.5" />
+          {host && (
+            <span className="mx-auto hidden rounded-full border border-line bg-white px-3 text-xs leading-5 text-muted sm:block">
+              {host}
+            </span>
+          )}
+        </div>
+        <Image
+          src={shots.desktop}
+          alt={`${subject} on a desktop screen`}
+          width={1440}
+          height={900}
+          sizes="(min-width: 1344px) 1000px, (min-width: 640px) 80vw, 90vw"
+          preload
+          className="block h-auto w-full"
+        />
+      </div>
+      <div className="absolute right-4 -bottom-28 w-[30%] max-w-[230px] rounded-[20px] border-[5px] border-ink bg-ink shadow-[0_24px_64px_rgb(15_21_48/0.45)] sm:-bottom-20 md:right-14 md:-bottom-16 md:rounded-[34px] md:border-8">
+        <Image
+          src={shots.mobile}
+          alt={`${subject} on a phone`}
+          width={780}
+          height={1688}
+          sizes="230px"
+          className="block h-auto w-full rounded-[15px] md:rounded-[26px]"
+        />
+      </div>
+    </div>
+  );
+}
+
 const factLabel = "text-xs leading-5 font-semibold tracking-[0.06em] text-muted uppercase md:text-[13px]";
 const sectionTitle = "mb-3 text-[22px] leading-[30px] font-bold md:mb-4 md:text-h3";
 
@@ -94,12 +147,15 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const study = getCaseStudy(slug);
   if (!study) notFound();
 
-  const facts = [
+  const shots = !study.nda ? study.screenshots : undefined;
+  const logo = !study.nda ? study.logo : undefined;
+  const facts: { label: string; value: string; href?: string }[] = [
     { label: "Client", value: study.client },
     { label: "Sector", value: study.sector },
     { label: "Year", value: study.year },
     { label: "Our role", value: study.role },
   ];
+  if (study.url) facts.push({ label: "Website", value: hostOf(study.url), href: study.url });
 
   return (
     <>
@@ -150,18 +206,44 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             </div>
           )}
 
-          <p className={cn(eyebrow, "mt-4 mb-2 max-md:text-[13px] md:mt-6 md:mb-3")}>{study.sector}</p>
+          <div className="mt-4 mb-2 flex items-center gap-3 md:mt-6 md:mb-3 md:gap-4">
+            {logo && (
+              <span className="flex h-12 shrink-0 items-center rounded-control border border-line bg-white px-2 shadow-card md:h-14 md:px-2.5">
+                <Image
+                  src={logo.src}
+                  alt={`${study.client} logo`}
+                  width={logo.width}
+                  height={logo.height}
+                  sizes="160px"
+                  className="h-8 w-auto max-w-32 object-contain md:h-10"
+                />
+              </span>
+            )}
+            <p className={cn(eyebrow, "max-md:text-[13px]")}>{study.sector}</p>
+          </div>
           <h1 id="case-title" className="max-w-[900px] text-h1-sm font-extrabold md:text-h1">
             {study.title}
           </h1>
           <p className="mt-3 max-w-[900px] text-lead-sm text-body md:mt-5 md:text-lead">{study.summary}</p>
 
-          <dl className="mt-6 grid grid-cols-2 gap-4 border-y border-line py-5 md:mt-10 md:grid-cols-4 md:gap-6 md:py-6">
+          <dl className="mt-6 grid grid-cols-2 gap-4 border-y border-line py-5 md:mt-10 md:grid-cols-[repeat(auto-fit,minmax(150px,1fr))] md:gap-6 md:py-6">
             {facts.map((fact) => (
               <div key={fact.label}>
                 <dt className={factLabel}>{fact.label}</dt>
                 <dd className="mt-1 text-[15px] leading-[22px] font-medium md:text-copy md:leading-6">
-                  {isPlaceholder(fact.value) ? <Placeholder>{fact.value}</Placeholder> : fact.value}
+                  {fact.href ? (
+                    <a
+                      href={fact.href}
+                      className="inline-flex items-center gap-1.5 font-semibold text-indigo underline decoration-line-strong underline-offset-4 hover:text-royal hover:decoration-royal"
+                    >
+                      {fact.value}
+                      <ExternalLink size={14} />
+                    </a>
+                  ) : isPlaceholder(fact.value) ? (
+                    <Placeholder>{fact.value}</Placeholder>
+                  ) : (
+                    fact.value
+                  )}
                 </dd>
               </div>
             ))}
@@ -169,11 +251,15 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </header>
 
         <figure className={cn(container, "pb-10 md:pb-16")}>
-          <Illustration study={study} />
+          <ViewTransition name={caseMediaName(study.slug)} share="morph" default="none">
+            {shots ? <Showcase study={study} shots={shots} /> : <Illustration study={study} />}
+          </ViewTransition>
           <figcaption className="mt-3 text-[13px] leading-5 text-muted md:text-small">
             {study.nda
               ? "Abstract illustration. The system itself is covered by an NDA, so we do not show screenshots."
-              : "Abstract illustration of the system."}
+              : shots
+                ? (shots.caption ?? "Screenshots of the live site.")
+                : "Abstract illustration of the system."}
           </figcaption>
         </figure>
 
@@ -194,7 +280,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               <h2 id="case-built" className={sectionTitle}>
                 What we built
               </h2>
-              <ul className="flex flex-col gap-3">
+              <ul className="rx-ticks flex flex-col gap-3">
                 {study.built.map((item) => (
                   <li key={item} className="flex gap-3 text-copy">
                     <Check size={20} className="mt-[3px] shrink-0 text-royal" />
@@ -238,7 +324,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
             {study.url && (
               <a href={study.url} className={buttonClass("secondary", "self-start")}>
-                Visit the live site
+                {study.urlLabel ?? "Visit the live site"}
                 <ArrowRight size={18} />
               </a>
             )}

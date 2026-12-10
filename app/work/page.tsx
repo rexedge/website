@@ -20,15 +20,19 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   // Only the fields a card needs go to the browser.
-  const cards = caseStudies.map(({ slug, title, summary, categories, year, nda, collaboration }) => ({
-    slug,
-    title,
-    summary,
-    categories,
-    year,
-    nda,
-    collaboration,
-  }));
+  const cards = caseStudies.map(
+    ({ slug, title, summary, categories, year, nda, collaboration, logo, screenshots }) => ({
+      slug,
+      title,
+      summary,
+      categories,
+      year,
+      nda,
+      collaboration,
+      logo,
+      screenshots,
+    }),
+  );
 
   return (
     <>

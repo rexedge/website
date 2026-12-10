@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
 const nodes = [
@@ -15,7 +16,8 @@ const coreCentre = { x: CORE.x + CORE.w / 2, y: CORE.y + CORE.h / 2 };
 
 /**
  * The signature systems map: a core platform linked to five modules.
- * The links carry a slow pulse that stops when the visitor prefers reduced motion (see globals.css).
+ * As it scrolls into view the links draw out from the core, the modules arrive and packets travel along
+ * the links. All of it is CSS (see "Systems map" in globals.css) and stays still for reduced motion.
  */
 export function SystemsMap({ className }: { className?: string }) {
   return (
@@ -23,7 +25,7 @@ export function SystemsMap({ className }: { className?: string }) {
       role="img"
       aria-labelledby="systems-map-title"
       viewBox="0 0 560 520"
-      className={cn("h-auto w-full max-w-[560px]", className)}
+      className={cn("rx-map h-auto w-full max-w-[560px]", className)}
     >
       <title id="systems-map-title">
         A core platform connected to payments, revenue, field operations, devices and reports
@@ -39,24 +41,18 @@ export function SystemsMap({ className }: { className?: string }) {
         {nodes.map((node) => {
           const x = node.x + NODE_W / 2;
           const y = node.y + NODE_H / 2;
+          const d = `M${coreCentre.x} ${coreCentre.y}L${x} ${y}`;
           return (
             <g key={node.label}>
-              <line x1={coreCentre.x} y1={coreCentre.y} x2={x} y2={y} opacity="0.35" />
-              <line
-                x1={coreCentre.x}
-                y1={coreCentre.y}
-                x2={x}
-                y2={y}
-                strokeDasharray="4 20"
-                className="rx-flow"
-              />
+              <path d={d} pathLength={1} opacity="0.35" className="rx-link" />
+              <path d={d} pathLength={1} strokeWidth="4" stroke="#E86A7A" className="rx-packet" />
             </g>
           );
         })}
       </g>
 
-      {nodes.map((node) => (
-        <g key={node.label}>
+      {nodes.map((node, index) => (
+        <g key={node.label} className="rx-map-node" style={{ "--i": index } as CSSProperties}>
           <rect
             x={node.x}
             y={node.y}
@@ -67,7 +63,7 @@ export function SystemsMap({ className }: { className?: string }) {
             stroke="#CDD1E4"
             strokeWidth="1.5"
           />
-          <circle cx={node.x + 24} cy={node.y + NODE_H / 2} r="5" fill="#E86A7A" className="rx-pulse" />
+          <circle cx={node.x + 24} cy={node.y + NODE_H / 2} r="5" fill="#E86A7A" />
           <text
             x={node.x + 40}
             y={node.y + NODE_H / 2}
@@ -95,7 +91,7 @@ export function SystemsMap({ className }: { className?: string }) {
       >
         Core platform
       </text>
-      <circle cx={CORE.x + CORE.w - 18} cy={CORE.y + 18} r="5" fill="#F6C26B" className="rx-pulse" />
+      <circle cx={CORE.x + CORE.w - 18} cy={CORE.y + 18} r="5" fill="#F6C26B" />
     </svg>
   );
 }

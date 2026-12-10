@@ -50,6 +50,20 @@ export interface CaseStudy {
   collaboration?: string;
   /** Public address of the live product, if it has one. */
   url?: string;
+  /** Text for the link to `url`. Defaults to "Visit the live site". */
+  urlLabel?: string;
+  /** The client's or product's logo, in /public/work/<slug>/, with its size in pixels. Never for NDA case studies. */
+  logo?: { src: string; width: number; height: number };
+  /**
+   * Screenshots of the live product, in /public/work/<slug>/: desktop at 1440×900, mobile at 780×1688.
+   * Never for NDA case studies, which keep the abstract illustration.
+   */
+  screenshots?: {
+    desktop: string;
+    mobile: string;
+    /** Shown under the screenshots. Defaults to "Screenshots of the live site." */
+    caption?: string;
+  };
   /** Shown on the home page. Keep exactly three. */
   featured?: boolean;
 }

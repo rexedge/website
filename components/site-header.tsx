@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-line bg-white">
+    <header className="border-b border-line bg-white [view-transition-name:site-header]">
       <div className={cn(container, "flex h-[72px] items-center justify-between gap-6 lg:h-20")}>
         <Logo eager className="max-lg:[&_img]:size-10" />
         <nav aria-label="Main" className="hidden items-center gap-2 lg:flex">

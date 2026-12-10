@@ -143,7 +143,7 @@ export const workPage = {
   title: "Case studies",
   lead: "Revenue platforms for state governments, wallets and SoftPOS, membership systems and SEO-led websites.",
   ndaNote:
-    "Government projects, the transport union platform and YIF were delivered under signed NDAs, so their cards show abstract illustrations instead of screenshots. Details on request.",
+    "Government projects and the transport union platform were delivered under signed NDAs, so their cards show abstract illustrations instead of screenshots. Details on request.",
 };
 
 export const about = {

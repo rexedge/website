@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { BirdShape } from "@/components/bird-shape";
+import { Wing } from "@/components/wing";
 import { ChevronRight, Close, Mail, Menu, Phone, WhatsApp } from "@/components/icons";
 import { nav, site } from "@/content/site";
 import { buttonClass } from "@/lib/styles";
@@ -89,7 +89,7 @@ export function MobileMenu() {
             </a>
           </div>
 
-          <BirdShape id="menu-shape" withTail={false} className="-right-24 -bottom-28 size-[300px]" />
+          <Wing motion="open" className="absolute -right-[25px] -bottom-[68px] size-[260px] -scale-x-100" />
           <p className="relative mt-auto px-5 py-6 text-[13px] leading-5 text-muted">
             CAC {site.registration.cac} · {site.location.city}, {site.location.country}
           </p>

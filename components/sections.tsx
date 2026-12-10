@@ -1,12 +1,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { BirdShape } from "@/components/bird-shape";
 import { WhatsApp } from "@/components/icons";
+import { Wing } from "@/components/wing";
 import { home, site } from "@/content/site";
 import { buttonClass, container, eyebrow as eyebrowClass } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
-/** The top of every inner page: eyebrow, the page's only H1, a lead line and a small gradient shape. */
+/** The top of every inner page: eyebrow, the page's only H1, a lead line, and the wing rising from the corner. */
 export function PageIntro({
   id,
   label,
@@ -27,7 +27,7 @@ export function PageIntro({
       aria-labelledby={`${id}-title`}
       className={cn("relative overflow-hidden bg-white", bordered && "border-b border-line")}
     >
-      <BirdShape id={`${id}-shape`} withTail={false} className="-top-[90px] -right-[60px] size-[440px] max-md:hidden" />
+      <Wing className="absolute -right-5 -bottom-[92px] size-[400px] -scale-x-100 max-xl:hidden 2xl:right-[max(0px,calc(50vw-42rem))]" />
       <div className={cn(container, "relative pt-10 pb-8 md:pt-20 md:pb-16")}>
         <div className="max-w-[760px]">
           <p className={cn(eyebrowClass, "mb-3 max-md:text-[13px]")}>{label}</p>
@@ -72,10 +72,10 @@ export function CtaBand() {
   const { headline, supporting, cta } = home.ctaBand;
   return (
     <section aria-labelledby="cta-title" className="on-dark relative overflow-hidden bg-indigo text-white">
-      <BirdShape
-        id="cta-shape"
-        withTail={false}
-        className="-top-[60px] -right-20 size-[520px] opacity-55 max-md:hidden"
+      <Wing
+        tone="dark"
+        motion="scroll"
+        className="absolute -right-[30px] -bottom-[70px] size-[500px] -scale-x-100 max-lg:hidden 2xl:right-[max(0px,calc(50vw-42rem))]"
       />
       <div className={cn(container, "relative py-14 md:py-24")}>
         <div className="max-w-[640px]">
