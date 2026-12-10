@@ -17,7 +17,6 @@ export const site = {
     cac: "BN 3458909",
     registered: "2021-08-27",
     registeredLabel: "27 August 2021",
-    tin: "2622496844605",
     /** The official stamp, for the About page. Put the file in /public/brand and set the path, e.g. "/brand/stamp.png". */
     stamp: undefined as string | undefined,
   },
@@ -159,7 +158,6 @@ export const about = {
     "Rexedge began as the freelance practice of Oyeniran Ayobami Paul, a full-stack engineer and DevOps lead.",
     "It was registered with the Corporate Affairs Commission on 27 August 2021 and has grown into a team of eight, with four QA contractors, building revenue, payment and field systems for state governments, agencies, unions and businesses.",
   ],
-  // Draft wording: approve or replace.
   mission:
     "To build software that Nigerian institutions and businesses can rely on to collect, pay and serve, and to hand it over in a state they fully own and understand.",
   values: [
@@ -199,13 +197,12 @@ export const contactPage = {
     "SEO or website",
     "Something else",
   ],
-  // Draft ranges: confirm before launch.
   budgetRanges: [
-    "Under ₦2m",
-    "₦2m–₦5m",
-    "₦5m–₦15m",
-    "₦15m–₦50m",
-    "Above ₦50m",
+    "Under ₦1m",
+    "₦1m–₦3m",
+    "₦3m–₦10m",
+    "₦10m–₦30m",
+    "Above ₦30m",
     "Not sure yet",
   ],
   nextSteps: [

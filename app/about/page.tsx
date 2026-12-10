@@ -30,7 +30,6 @@ export default function AboutPage() {
     { label: "Legal name", value: site.legalName },
     { label: "CAC Business Name No.", value: site.registration.cac },
     { label: "Registered", value: site.registration.registeredLabel },
-    { label: "TIN", value: site.registration.tin },
     { label: "Location", value: `${site.location.city}, ${site.location.country}` },
   ];
 

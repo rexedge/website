@@ -58,7 +58,6 @@ export const caseStudies: CaseStudy[] = [
       "Compliance enforcement and fraud detection",
       "Executive, revenue service and LGA dashboards",
       "Livestock levies at cattle markets (karas) and abattoirs, with a register of cattle merchants",
-      "Scrap yards",
       "Dealer credit accounts, demand notices and debt recovery",
       "Fines and waivers",
       "Vehicle status check on WhatsApp",
