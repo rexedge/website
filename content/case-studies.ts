@@ -1,7 +1,7 @@
 // Case studies for the Work page and /work/<slug>.
 // Every statement here comes from the project's own records. Never add metrics, testimonials,
 // awards or client logos that have not been confirmed.
-// Text in [square brackets] is a placeholder: replace it before launch (see docs/TODO.md).
+// Leave out role, challenge or outcome to hide it on the page; never fill one with a guess.
 // Government projects and the transport union project are described by what they do: never add a project
 // name, the union's name or the name of a state.
 // Screenshots and logos live in /public/work/<slug>/ and are only used for case studies without an NDA.
@@ -9,8 +9,6 @@
 import type { CaseStudy } from "./types";
 
 const ISCE = "ISCE Digital Concept";
-const RESULT = "[result to confirm]";
-const ROLE = "[role to confirm]";
 
 export const caseStudies: CaseStudy[] = [
   {
@@ -22,7 +20,7 @@ export const caseStudies: CaseStudy[] = [
     sector: "Government · Transport revenue",
     categories: ["Government"],
     year: "2023–2026",
-    role: ROLE,
+    role: "Lead engineering",
     challenge:
       "A state internal revenue service needed a bespoke system to register transport payers and vehicles, bill levies, take payment through several channels and enforce compliance on the road. The platform was later rolled out to other states.",
     built: [
@@ -34,7 +32,8 @@ export const caseStudies: CaseStudy[] = [
       "Revenue service admin portal and dashboards",
     ],
     stack: ["Next.js", "NestJS", "PostgreSQL", "Redis", "BullMQ", "Socket.IO", "Leaflet"],
-    outcome: RESULT,
+    outcome:
+      "Live with the revenue service. Registration, billing, payments and enforcement run on one system, and field agents and enforcement teams work from the same records. The platform has since been rolled out to other states.",
     nda: true,
     collaboration: ISCE,
     featured: true,
@@ -48,7 +47,7 @@ export const caseStudies: CaseStudy[] = [
     sector: "Government · Haulage and livestock revenue",
     categories: ["Government"],
     year: "2026",
-    role: ROLE,
+    role: "Lead engineering",
     challenge:
       "The state collected haulage fees with scratch cards and cash. There was no digital audit trail, no central register of vehicles, no way to detect agent fraud, and no real-time view of what had been collected.",
     built: [
@@ -65,7 +64,8 @@ export const caseStudies: CaseStudy[] = [
       "Vehicle status check on WhatsApp",
     ],
     stack: ["Next.js", "NestJS", "PostgreSQL", "Prisma", "Redis", "BullMQ", "Interswitch", "WhatsApp Cloud API"],
-    outcome: RESULT,
+    outcome:
+      "Live in production. Haulage fees are now collected against QR-coded stickers instead of scratch cards and cash, so every payment leaves an audit trail and the state can see what has been collected as it happens.",
     nda: true,
     collaboration: ISCE,
     featured: true,
@@ -79,7 +79,7 @@ export const caseStudies: CaseStudy[] = [
     sector: "Fintech · Payments",
     categories: ["Fintech"],
     year: "2026",
-    role: ROLE,
+    role: "Lead engineering",
     challenge:
       "ISCE needed one wallet that all its products could share, and a way for merchants to accept contactless payments on a phone, without a POS terminal.",
     built: [
@@ -91,7 +91,8 @@ export const caseStudies: CaseStudy[] = [
       "Public website",
     ],
     stack: ["NestJS", "Prisma", "Flutter", "Next.js", "Paystack", "Interswitch", "Netplus"],
-    outcome: RESULT,
+    outcome:
+      "Launched in 2026 and live at fiscus.isce.app. Fiscus is now the shared wallet under the ISCE products, including wallet checkout and escrow for GADA event tickets.",
     nda: false,
     collaboration: ISCE,
     url: "https://fiscus.isce.app",
@@ -111,7 +112,7 @@ export const caseStudies: CaseStudy[] = [
     sector: "Government · Billing",
     categories: ["Government"],
     year: "2025–2026",
-    role: ROLE,
+    role: "Lead engineering",
     challenge:
       "State governments, LGAs and agencies needed one billing system that could serve many organisations while keeping each one's data isolated.",
     built: [
@@ -122,7 +123,6 @@ export const caseStudies: CaseStudy[] = [
       "Tenant isolation, with separate infrastructure per state and scoping by LGA",
     ],
     stack: ["NestJS", "Next.js", "PostgreSQL", "Prisma", "Redis", "Better Auth"],
-    outcome: RESULT,
     nda: true,
     collaboration: ISCE,
   },
@@ -135,7 +135,7 @@ export const caseStudies: CaseStudy[] = [
     sector: "Government · Licensing",
     categories: ["Government"],
     year: "2026",
-    role: ROLE,
+    role: "Lead engineering",
     challenge:
       "Digital payment told the authority how a registered advertiser pays. It could not say how many signs exist across the state's LGAs, or which of them are permitted.",
     built: [
@@ -147,7 +147,6 @@ export const caseStudies: CaseStudy[] = [
       "Enforcement dispatch",
     ],
     stack: ["NestJS", "Next.js", "PostgreSQL", "Prisma", "Redis", "Socket.IO", "USSD"],
-    outcome: RESULT,
     nda: true,
     collaboration: ISCE,
   },
@@ -160,7 +159,7 @@ export const caseStudies: CaseStudy[] = [
     sector: "Government · Licensing and inspections",
     categories: ["Government"],
     year: "2026",
-    role: ROLE,
+    role: "Lead engineering",
     challenge:
       "Both ministries needed to move registrations, licences, inspections and fee collection online.",
     built: [
@@ -168,7 +167,6 @@ export const caseStudies: CaseStudy[] = [
       "Ministry of water resources: a licensing portal that onboards individuals and companies, assigns the certificates, licences and permits each one needs, collects payment and issues verifiable digital certificates",
     ],
     stack: ["Next.js", "NestJS", "PostgreSQL", "Prisma", "Better Auth", "Paystack"],
-    outcome: RESULT,
     nda: true,
     collaboration: ISCE,
   },
@@ -181,7 +179,7 @@ export const caseStudies: CaseStudy[] = [
     sector: "Associations · Transport union",
     categories: ["Associations"],
     year: "2026",
-    role: ROLE,
+    role: "Design and build",
     challenge:
       "The union needed a register it controls, linking each member to their place in the union and to every vehicle declared under them, so that any vehicle can be verified by plate number or sticker.",
     built: [
@@ -195,7 +193,8 @@ export const caseStudies: CaseStudy[] = [
       "Dashboards for officers and executives",
     ],
     stack: ["Next.js", "NestJS", "PostgreSQL", "Prisma", "Paystack"],
-    outcome: RESULT,
+    outcome:
+      "Live. Vehicle onboarding began in October 2026, and approved partner organisations can now verify vehicles against the union's own register.",
     nda: true,
   },
   {
@@ -207,7 +206,7 @@ export const caseStudies: CaseStudy[] = [
     sector: "Fintech · Consumer platforms",
     categories: ["Fintech"],
     year: "2024–2026",
-    role: ROLE,
+    role: "Lead engineering",
     challenge:
       "ISCE runs several products for the same people. Each needed to share one account, one wallet and common services such as email and payments.",
     built: [
@@ -239,7 +238,8 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     stack: ["NestJS", "Next.js", "Flutter", "PostgreSQL", "Prisma", "Redis", "RabbitMQ", "Socket.IO", "Paystack"],
-    outcome: RESULT,
+    outcome:
+      "One account now works across the ISCE products, with Fiscus as the shared wallet. GADA is live at gada.isce.app, and LYDYA, the marketplace, is launching soon.",
     nda: false,
     collaboration: ISCE,
     url: "https://gada.isce.app",
@@ -259,7 +259,7 @@ export const caseStudies: CaseStudy[] = [
     sector: "Associations · Non-profit",
     categories: ["Associations", "SEO & Web"],
     year: "2026",
-    role: ROLE,
+    role: "Website, platform and SEO",
     challenge:
       "The foundation's previous website could not take donations or membership payments, and members had to pay by manual bank transfer before they could register.",
     built: [
@@ -271,7 +271,8 @@ export const caseStudies: CaseStudy[] = [
       "Flutter member app for iOS and Android (in progress)",
     ],
     stack: ["Next.js", "Better Auth", "PostgreSQL", "Prisma", "Resend", "Flutter"],
-    outcome: RESULT,
+    outcome:
+      "Live at yifww.org. Members now register online first and subscribe afterwards, and the Flutter member app for iOS and Android is in progress.",
     nda: false,
     url: "https://www.yifww.org",
     logo: { src: "/work/yif/logo.webp", width: 180, height: 180 },
@@ -303,7 +304,8 @@ export const caseStudies: CaseStudy[] = [
       "Analytics for calls, WhatsApp taps and enquiries, with the lead source carried into each WhatsApp message",
     ],
     stack: ["Next.js", "PostgreSQL", "Prisma", "Neon", "Better Auth", "Google Analytics"],
-    outcome: RESULT,
+    outcome:
+      "Live at ezedonealuminium.com. Every call, WhatsApp tap and enquiry is now tracked, and each WhatsApp message tells the sales team where the lead came from.",
     nda: false,
     url: "https://www.ezedonealuminium.com",
     logo: { src: "/work/eze-done-aluminium/logo.webp", width: 180, height: 180 },
@@ -330,7 +332,8 @@ export const caseStudies: CaseStudy[] = [
       "SEO",
     ],
     stack: ["Next.js", "PostgreSQL", "Prisma", "Better Auth", "Resend", "PostHog"],
-    outcome: RESULT,
+    outcome:
+      "Live at deskfind.ng. Workspaces across Lagos can now be compared side by side, with the pricing and power details operators rarely publish.",
     nda: false,
     url: "https://www.deskfind.ng",
     logo: { src: "/work/deskfind/logo.webp", width: 480, height: 148 },
@@ -348,7 +351,8 @@ export const caseStudies: CaseStudy[] = [
     categories: ["SEO & Web"],
     year: "2025–2026",
     role: "Website and SEO",
-    challenge: "[challenge to confirm]",
+    challenge:
+      "Buyers search online for roofing sheets and prices before they call. The business needed a site that shows up in those searches, helps buyers work out how many sheets they need, and takes payment online.",
     built: [
       "Online store with Paystack and bank-transfer checkout",
       "Roof calculator",
@@ -358,7 +362,7 @@ export const caseStudies: CaseStudy[] = [
       "Admin area for products, orders, reviews and branches",
     ],
     stack: ["Next.js", "Prisma", "Better Auth", "Resend", "PostHog", "Paystack"],
-    outcome: RESULT,
+    outcome: "Live at godspromisealuminiumroofing.com, with orders taken online through Paystack and bank transfer.",
     nda: false,
     url: "https://www.godspromisealuminiumroofing.com",
     logo: { src: "/work/godspromise-aluminium/logo.webp", width: 240, height: 240 },
@@ -376,7 +380,8 @@ export const caseStudies: CaseStudy[] = [
     categories: ["Energy", "SEO & Web"],
     year: "2026",
     role: "Website and SEO",
-    challenge: "[challenge to confirm]",
+    challenge:
+      "Solar buyers want to compare products and get a quote before they commit. The business needed one site where they can do both, and where staff can follow up every order, booking and lead.",
     built: [
       "Online store with cart, checkout and order tracking",
       "Solar quote requests",
@@ -385,7 +390,7 @@ export const caseStudies: CaseStudy[] = [
       "Admin area for products, orders, payments, bookings, leads and posts",
     ],
     stack: ["Next.js", "PostgreSQL", "Prisma", "Better Auth"],
-    outcome: RESULT,
+    outcome: "Live at jsolarworld.com. Orders, payments, bookings and quote requests are managed from one admin area.",
     nda: false,
     url: "https://www.jsolarworld.com",
     logo: { src: "/work/jsolarworld/logo.webp", width: 480, height: 232 },
@@ -404,7 +409,8 @@ export const caseStudies: CaseStudy[] = [
     categories: ["Energy", "SEO & Web"],
     year: "2026",
     role: "Marketing website",
-    challenge: "[challenge to confirm]",
+    challenge:
+      "Megatec supplies fuel dispensers, LPG and CNG equipment and EV chargers, and installs and maintains them. Buyers needed one place to see the full range and the services behind it.",
     built: [
       "Product catalogue by category",
       "Solution pages for fuel dispensers, LPG equipment, CNG equipment and EV chargers",
@@ -413,7 +419,8 @@ export const caseStudies: CaseStudy[] = [
       "Staff admin area",
     ],
     stack: ["Next.js", "PostgreSQL", "Prisma", "Better Auth"],
-    outcome: RESULT,
+    outcome:
+      "Live at megatecpumps.com, with the product range, solutions, services and projects in one place, and a staff admin area to keep them up to date.",
     nda: false,
     url: "https://www.megatecpumps.com",
     logo: { src: "/work/megatec/logo.webp", width: 240, height: 240 },

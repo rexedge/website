@@ -25,7 +25,7 @@ export function GET() {
     "Government projects were delivered under signed NDAs; details are shared on request.",
     "",
     ...caseStudies.map((study) => {
-      const outcome = placeholder.test(study.outcome) ? "" : ` Outcome: ${study.outcome}`;
+      const outcome = !study.outcome || placeholder.test(study.outcome) ? "" : ` Outcome: ${study.outcome}`;
       return `- [${study.title}](${absoluteUrl(`/work/${study.slug}`)}) (${study.sector}, ${study.year}): ${study.summary}${outcome}`;
     }),
     "",

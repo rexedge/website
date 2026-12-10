@@ -37,13 +37,16 @@ export interface CaseStudy {
   sector: string;
   categories: Category[];
   year: string;
-  role: string;
-  challenge: string;
+  /** What Rexedge did. Leave it out to hide the "Our role" fact. */
+  role?: string;
+  /** Leave it out to hide "The challenge". */
+  challenge?: string;
   built: string[];
   /** Sub-products, for case studies that cover several products. */
   parts?: CaseStudyPart[];
   stack: string[];
-  outcome: string;
+  /** Leave it out to hide "Outcome". Confirmed results only, never invented metrics. */
+  outcome?: string;
   /** Shows the "Delivered under NDA · details on request" badge. NDA case studies use illustrations, never screenshots. */
   nda: boolean;
   /** Shows "In collaboration with <name>". */

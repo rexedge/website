@@ -153,8 +153,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
     { label: "Client", value: study.client },
     { label: "Sector", value: study.sector },
     { label: "Year", value: study.year },
-    { label: "Our role", value: study.role },
   ];
+  if (study.role) facts.push({ label: "Our role", value: study.role });
   if (study.url) facts.push({ label: "Website", value: hostOf(study.url), href: study.url });
 
   return (
@@ -265,16 +265,18 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
         <div className={cn(container, "flex flex-wrap items-start gap-x-16 gap-y-10 pb-12 md:pb-24")}>
           <div className="flex max-w-[760px] min-w-0 flex-[999_1_560px] flex-col gap-10 md:gap-12">
-            <section aria-labelledby="case-challenge">
-              <h2 id="case-challenge" className={sectionTitle}>
-                The challenge
-              </h2>
-              {isPlaceholder(study.challenge) ? (
-                <Placeholder className="px-4 py-3">{study.challenge}</Placeholder>
-              ) : (
-                <p className="text-copy text-body md:text-lg md:leading-[30px]">{study.challenge}</p>
-              )}
-            </section>
+            {study.challenge && (
+              <section aria-labelledby="case-challenge">
+                <h2 id="case-challenge" className={sectionTitle}>
+                  The challenge
+                </h2>
+                {isPlaceholder(study.challenge) ? (
+                  <Placeholder className="px-4 py-3">{study.challenge}</Placeholder>
+                ) : (
+                  <p className="text-copy text-body md:text-lg md:leading-[30px]">{study.challenge}</p>
+                )}
+              </section>
+            )}
 
             <section aria-labelledby="case-built">
               <h2 id="case-built" className={sectionTitle}>
@@ -309,18 +311,20 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               </section>
             )}
 
-            <section aria-labelledby="case-outcome">
-              <h2 id="case-outcome" className={sectionTitle}>
-                Outcome
-              </h2>
-              {isPlaceholder(study.outcome) ? (
-                <p className="rounded-control border border-dashed border-line-strong bg-mist px-5 py-5 font-medium text-muted md:px-6">
-                  {study.outcome}
-                </p>
-              ) : (
-                <p className="text-copy text-body md:text-lg md:leading-[30px]">{study.outcome}</p>
-              )}
-            </section>
+            {study.outcome && (
+              <section aria-labelledby="case-outcome">
+                <h2 id="case-outcome" className={sectionTitle}>
+                  Outcome
+                </h2>
+                {isPlaceholder(study.outcome) ? (
+                  <p className="rounded-control border border-dashed border-line-strong bg-mist px-5 py-5 font-medium text-muted md:px-6">
+                    {study.outcome}
+                  </p>
+                ) : (
+                  <p className="text-copy text-body md:text-lg md:leading-[30px]">{study.outcome}</p>
+                )}
+              </section>
+            )}
 
             {study.url && (
               <a href={study.url} className={buttonClass("secondary", "self-start")}>
